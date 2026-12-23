@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2d0306">
+  <title>Joyeux Noël Tyra — Avis officiel du Pôle Nord</title>
+  <meta name="description" content="Avis officiel du Pôle Nord pour Tyra : message vidéo du Père Noël, compte à rebours du 10 janvier 2027, bon cadeau VIP de 15 000 FCFA et la vraie lettre du Père Noël.">
+
+  <!-- Google Fonts : éditorial Noël, serif littéraire & calligraphie manuscrite -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Neige animée & confettis -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirlande lumineuse dorée en haut de page -->
+  <div class="fairy-garland" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1200 44" preserveAspectRatio="none">
+      <path d="M0,4 Q150,36 300,10 T600,12 T900,10 T1200,4" fill="none" stroke="rgba(223,180,89,0.45)" stroke-width="1.5"/>
+    </svg>
+    <div class="garland-bulbs">
+      <span class="bulb b1"></span>
+      <span class="bulb b2"></span>
+      <span class="bulb b3"></span>
+      <span class="bulb b4"></span>
+      <span class="bulb b5"></span>
+      <span class="bulb b6"></span>
+      <span class="bulb b7"></span>
+      <span class="bulb b8"></span>
+      <span class="bulb b9"></span>
+      <span class="bulb b10"></span>
+      <span class="bulb b11"></span>
+    </div>
+  </div>
+
+  <!-- Barre supérieure discrète -->
+  <nav class="top-bar" aria-label="Navigation rapide">
+    <span class="brand-mark">Pôle Nord ✦ Édition Tyra</span>
+    <div class="top-actions">
+      <a href="#lettre" class="top-link">La lettre</a>
+      <button type="button" id="snow-toggle" class="snow-toggle" aria-pressed="true" title="Activer ou mettre en pause la neige">
+        <span class="snow-icon" aria-hidden="true">❄</span>
+        <span class="snow-label">Neige</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ÉDITORIAL NOËL ==================== -->
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-stars" aria-hidden="true">
+      <span class="twinkle t1">✦</span>
+      <span class="twinkle t2">✧</span>
+      <span class="twinkle t3">✦</span>
+      <span class="twinkle t4">✧</span>
+      <span class="twinkle t5">✦</span>
+    </div>
+
+    <div class="container hero-inner">
+      <p class="hero-kicker reveal">25 Décembre 2026 &nbsp;•&nbsp; Dépêche Spéciale du Pôle Nord</p>
+
+      <!-- Titre monumental inspiré des cartes éditoriales de Noël -->
+      <h1 class="site-title reveal" aria-label="Joyeux Noël Tyra">
+        <span class="title-line">JOYEUX NOËL</span>
+        <span class="title-name">TYRA</span>
+      </h1>
+
+      <!-- Boule à neige interactive inspirée de la référence -->
+      <div class="snowglobe-wrap reveal">
+        <button type="button" id="snowglobe-btn" class="snowglobe" aria-label="Secouer la boule à neige du Pôle Nord" title="Clique pour secouer la boule à neige !">
+          <span class="globe-dome">
+            <span class="globe-shine"></span>
+            <span class="globe-flakes" id="globe-flakes" aria-hidden="true"></span>
+            <!-- Scène miniature sapin & chalet lumineux -->
+            <svg class="globe-scene" viewBox="0 0 200 175" aria-hidden="true">
+              <defs>
+                <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4c4"/>
+                  <stop offset="65%" stop-color="#f2b84b"/>
+                  <stop offset="100%" stop-color="#c9721b" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="treeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2b7a52"/>
+                  <stop offset="100%" stop-color="#0d3522"/>
+                </linearGradient>
+                <linearGradient id="snowHill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fffaf0"/>
+                  <stop offset="100%" stop-color="#e8d6bc"/>
+                </linearGradient>
+              </defs>
+              <!-- Halo chaud derrière le chalet -->
+              <circle cx="122" cy="116" r="34" fill="url(#windowGlow)" opacity="0.55"/>
+              <!-- Sapin enneigé -->
+              <g class="mini-tree">
+                <rect x="67" y="128" width="8" height="16" fill="#4e2a17" rx="1"/>
+                <polygon points="71,36 46,82 96,82" fill="url(#treeGrad)"/>
+                <polygon points="71,56 41,106 101,106" fill="url(#treeGrad)"/>
+                <polygon points="71,78 36,132 106,132" fill="url(#treeGrad)"/>
+                <!-- Touches de neige sur les branches -->
+                <path d="M71,36 L58,60 Q71,65 84,60 Z" fill="#fffaf0" opacity="0.88"/>
+                <path d="M51,82 Q61,87 71,82 Q81,87 91,82" fill="none" stroke="#fff7e6" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M44,106 Q57,112 71,106 Q85,112 98,106" fill="none" stroke="#fff7e6" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Étoile dorée au sommet -->
+                <polygon points="71,24 73.5,31 81,31 75,35.5 77.5,42.5 71,38 64.5,42.5 67,35.5 61,31 68.5,31" fill="#f7da84"/>
+                <!-- Petites boules lumineuses -->
+                <circle cx="62" cy="76" r="2.6" fill="#f9d978"/>
+                <circle cx="80" cy="96" r="2.6" fill="#e6434b"/>
+                <circle cx="57" cy="114" r="2.6" fill="#f9d978"/>
+                <circle cx="75" cy="120" r="2.4" fill="#fff4d1"/>
+              </g>
+              <!-- Chalet du Père Noël -->
+              <g class="mini-chalet">
+                <rect x="104" y="102" width="44" height="34" rx="2" fill="#8b1d24"/>
+                <!-- Cheminée + fumée -->
+                <rect x="134" y="81" width="8" height="16" fill="#6b151a"/>
+                <circle cx="139" cy="74" r="3" fill="#fffaf0" opacity="0.45"/>
+                <circle cx="143" cy="67" r="4" fill="#fffaf0" opacity="0.32"/>
+                <!-- Toit enneigé -->
+                <polygon points="97,104 126,80 155,104" fill="#5e1217"/>
+                <path d="M96,104 L126,79 L156,104" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Fenêtres dorées allumées -->
+                <rect x="111" y="110" width="11" height="11" rx="1.5" fill="#ffe699"/>
+                <line x1="116.5" y1="110" x2="116.5" y2="121" stroke="#78181f" stroke-width="1.2"/>
+                <line x1="111" y1="115.5" x2="122" y2="115.5" stroke="#78181f" stroke-width="1.2"/>
+                <!-- Porte -->
+                <rect x="129" y="114" width="11" height="22" rx="5.5" fill="#4f1814"/>
+                <circle cx="137" cy="126" r="1.2" fill="#f5d27a"/>
+              </g>
+              <!-- Congères de neige au pied -->
+              <path d="M8,142 Q55,124 106,139 T192,138 L192,175 L8,175 Z" fill="url(#snowHill)"/>
+            </svg>
+          </span>
+          <span class="globe-base">
+            <span class="globe-plaque">PÔLE NORD • 2026</span>
+          </span>
+        </button>
+        <p class="globe-hint">Touche la boule à neige pour la secouer ✨</p>
+      </div>
+
+      <!-- En-tête officiel + sous-titre drôle sur le eru -->
+      <div class="official-notice reveal">
+        <div class="notice-seal" aria-hidden="true">★ AVIS OFFICIEL ★</div>
+        <h2 class="notice-heading">Avis officiel du Pôle Nord pour Tyra !</h2>
+        <p class="notice-subtitle">
+          Flash spécial de l’atelier des lutins : le Père Noël a eu un sérieux contretemps à cause d’une énorme assiette de <strong>eru</strong>… Calé sur son canapé en pleine digestion, il t’envoie quand même son message vidéo et une surprise bien gardée !
+        </p>
+      </div>
+
+      <a href="#video" class="scroll-cue" aria-label="Descendre vers la vidéo du Père Noël">
+        <span>Regarder le message du Père Noël</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <!-- Collines enneigées & lumières de village au loin (hommage à la 2e référence) -->
+    <div class="snowy-horizon" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,120 C240,42 460,136 740,86 C1020,36 1220,118 1440,68 L1440,160 L0,160 Z" fill="rgba(255,248,236,0.08)"/>
+        <path d="M0,132 C280,82 540,152 860,104 C1120,66 1300,124 1440,98 L1440,160 L0,160 Z" fill="#0d3121"/>
+        <!-- Lumières chaudes du village du Pôle Nord -->
+        <g class="village-lights">
+          <circle cx="290" cy="118" r="3" fill="#ffd97d"/>
+          <circle cx="305" cy="122" r="2.2" fill="#ffe9ad"/>
+          <circle cx="318" cy="116" r="2.6" fill="#ffbe55"/>
+          <circle cx="842" cy="112" r="3" fill="#ffd97d"/>
+          <circle cx="858" cy="109" r="2.3" fill="#fff0be"/>
+          <circle cx="872" cy="116" r="2.5" fill="#ffbe55"/>
+          <circle cx="1175" cy="104" r="2.8" fill="#ffd97d"/>
+          <circle cx="1192" cy="108" r="2.2" fill="#ffe9ad"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. LECTEUR VIDÉO CENTRÉ ==================== -->
+    <section id="video" class="section section-pine">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Transmission en direct du canapé</span>
+          <h2 class="section-title">Le message vidéo du Père Noël</h2>
+          <p class="section-desc">Installe-toi bien, monte le son et écoute ses explications officielles…</p>
+        </div>
+
+        <div class="video-frame reveal">
+          <div class="frame-corner tl" aria-hidden="true"></div>
+          <div class="frame-corner tr" aria-hidden="true"></div>
+          <div class="frame-corner bl" aria-hidden="true"></div>
+          <div class="frame-corner br" aria-hidden="true"></div>
+
+          <div class="video-stage">
+            <video
+              id="santa-video"
+              class="santa-video"
+              controls
+              playsinline
+              preload="metadata"
+              controlslist="nodownload"
+            >
+              <source src="video-noel.mp4" type="video/mp4">
+              Ton navigateur ne prend pas en charge la lecture vidéo HTML5.
+              <a href="video-noel.mp4">Télécharger la vidéo du Père Noël</a>.
+            </video>
+          </div>
+
+          <div class="video-bar">
+            <span class="video-caption">🎥 Enregistré au Pôle Nord (après le eru)</span>
+            <button type="button" id="fullscreen-btn" class="btn-outline-gold">
+              <span aria-hidden="true">⛶</span> Plein écran
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. COMPTE À REBOURS ==================== -->
+    <section id="compte-a-rebours" class="section section-crimson">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Horloge officielle — UTC+1 / WAT</span>
+          <h2 class="section-title">Déblocage le 10 janvier 2027</h2>
+          <p class="section-desc">Compte à rebours en direct jusqu’au <strong>10 janvier 2027 à 00h00 (WAT)</strong>, fin officielle de la sieste digestive du Père Noël.</p>
+        </div>
+
+        <div class="countdown-grid reveal" role="timer" aria-live="off" aria-label="Compte à rebours jusqu'au 10 janvier 2027 à minuit heure WAT">
+          <div class="time-card">
+            <span class="time-value" id="cd-days">00</span>
+            <span class="time-label">Jours</span>
+          </div>
+          <div class="time-card">
+            <span class="time-value" id="cd-hours">00</span>
+            <span class="time-label">Heures</span>
+          </div>
+          <div class="time-card">
+            <span class="time-value" id="cd-minutes">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-card">
+            <span class="time-value" id="cd-seconds">00</span>
+            <span class="time-label">Secondes</span>
+          </div>
+        </div>
+
+        <p id="countdown-status" class="countdown-status reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Statut actuel : le Père Noël digère tranquillement son eru sur le canapé…</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BON CADEAU 15 000 FCFA ==================== -->
+    <section id="bon-cadeau" class="section section-pine">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Certificat authentique du Pôle Nord</span>
+          <h2 class="section-title">Ton Bon Cadeau VIP</h2>
+        </div>
+
+        <article class="voucher-card reveal" aria-label="Bon cadeau de 15 000 FCFA pour Tyra">
+          <div class="voucher-shimmer" aria-hidden="true"></div>
+          <div class="voucher-notch left" aria-hidden="true"></div>
+          <div class="voucher-notch right" aria-hidden="true"></div>
+
+          <div class="voucher-inner">
+            <div class="voucher-top">
+              <span class="voucher-badge">✦ BON CADEAU OFFICIEL ✦</span>
+              <span class="voucher-recipient">Pour : Tyra</span>
+            </div>
+
+            <div class="voucher-amount-wrap">
+              <p class="voucher-amount">15 000 <span>FCFA</span></p>
+              <p class="voucher-main-desc">Dépôt tiguinling sur le compte de Maryella</p>
+              <p class="voucher-sub-desc">Habits, chaussures, cadeaux et de quoi faroter</p>
+            </div>
+
+            <div class="voucher-divider" aria-hidden="true">
+              <span>❄</span>
+            </div>
+
+            <div class="voucher-meta">
+              <div class="vip-code-box">
+                <span class="vip-label">Code VIP</span>
+                <div class="vip-code-row">
+                  <code id="vip-code" class="vip-code">ERU-2027</code>
+                  <button type="button" id="copy-code-btn" class="copy-btn" aria-label="Copier le code VIP ERU-2027">
+                    Copier
+                  </button>
+                </div>
+              </div>
+              <div class="voucher-date-box">
+                <span class="vip-label">Ouverture</span>
+                <strong class="voucher-date">10 janv. 2027 • 00:00 WAT</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bouton Débloquer mes 15 000 FCFA -->
+        <div class="unlock-area reveal">
+          <button type="button" id="unlock-btn" class="btn-gold-primary">
+            <span class="btn-sparkle" aria-hidden="true">🎁</span>
+            <span>Débloquer mes 15 000 FCFA</span>
+          </button>
+
+          <div id="unlock-feedback" class="unlock-feedback" role="status" aria-live="polite" hidden>
+            <div class="feedback-icon" id="feedback-icon" aria-hidden="true">🍲</div>
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <p class="feedback-text" id="feedback-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LA VRAIE LETTRE DU PÈRE NOËL ==================== -->
+    <section id="lettre" class="section section-crimson letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Courrier confidentiel • Cacheté à la cire dorée</span>
+          <h2 class="section-title">La vraie lettre du Père Noël</h2>
+          <p class="section-desc">Un mot rien que pour toi, envoyé directement du bureau du Pôle Nord.</p>
+        </div>
+
+        <!-- Enveloppe fermée (état initial) -->
+        <div id="envelope-stage" class="envelope-stage reveal">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope" id="christmas-envelope" role="button" tabindex="0" aria-label="Ouvrir l'enveloppe contenant la vraie lettre du Père Noël">
+              <!-- Bordure aérienne festive -->
+              <div class="envelope-back"></div>
+              <div class="envelope-letter-peek" aria-hidden="true">
+                <span class="peek-line short"></span>
+                <span class="peek-line"></span>
+                <span class="peek-line"></span>
+              </div>
+              <div class="envelope-front">
+                <div class="envelope-address">
+                  <span class="env-to">Pour</span>
+                  <span class="env-name">Tyra</span>
+                  <span class="env-tag">De la part du Père Noël ✦</span>
+                </div>
+              </div>
+              <div class="envelope-flap"></div>
+
+              <!-- Sceau de cire doré -->
+              <div class="wax-seal" id="wax-seal" aria-hidden="true">
+                <span class="wax-seal-ring">
+                  <svg viewBox="0 0 64 64" width="38" height="38">
+                    <path d="M32 6 L35 23 L50 14 L39 29 L58 32 L39 35 L50 50 L35 41 L32 58 L29 41 L14 50 L25 35 L6 32 L25 29 L14 14 L29 23 Z" fill="none" stroke="#fff4cc" stroke-width="2.4" stroke-linejoin="round"/>
+                    <circle cx="32" cy="32" r="5" fill="#fff4cc"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <button type="button" id="open-letter-btn" class="btn-gold-primary open-letter-btn">
+              <span aria-hidden="true">✉</span>
+              <span>Ouvrir ma lettre</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feuille papier crème style lettre manuscrite (inspirée de la 1re référence) -->
+        <div id="letter-paper-wrap" class="letter-paper-wrap" hidden>
+          <article class="letter-frame" aria-label="La lettre du Père Noël pour Tyra">
+            <div class="letter-paper">
+              <!-- En-tête vintage + tampon postal circulaire du Pôle Nord -->
+              <div class="letter-stationery-header">
+                <div class="office-stamp">
+                  <span>DU BUREAU DU</span>
+                  <span>PÈRE NOËL</span>
+                </div>
+
+                <!-- Tampon postal circulaire SVG fidèle à la 1re image -->
+                <svg class="north-pole-postmark" viewBox="0 0 210 110" aria-label="Tampon postal Poste du Pôle Nord">
+                  <g fill="none" stroke="#2c2420" stroke-width="1.8">
+                    <circle cx="62" cy="55" r="45"/>
+                    <circle cx="62" cy="55" r="39" stroke-width="1.1"/>
+                    <circle cx="62" cy="55" r="24" stroke-width="1.1"/>
+                    <!-- Lignes ondulées d'oblitération -->
+                    <path d="M107,38 Q128,31 149,38 T194,38" stroke-width="1.5"/>
+                    <path d="M109,49 Q130,42 151,49 T198,49" stroke-width="1.5"/>
+                    <path d="M109,60 Q130,53 151,60 T198,60" stroke-width="1.5"/>
+                    <path d="M107,71 Q128,64 149,71 T194,71" stroke-width="1.5"/>
+                  </g>
+                  <defs>
+                    <path id="topArc" d="M 27,55 A 35,35 0 0,1 97,55"/>
+                    <path id="bottomArc" d="M 97,57 A 35,35 0 0,1 27,57"/>
+                  </defs>
+                  <text font-family="Cormorant Garamond, Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#2c2420">
+                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">PÔLE NORD</textPath>
+                  </text>
+                  <text font-family="Cormorant Garamond, Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#2c2420">
+                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">POSTE OFFICIELLE</textPath>
+                  </text>
+                  <!-- Étoile & sapin au centre du tampon -->
+                  <path d="M62,38 L64.5,45 L72,45 L66,49.5 L68,57 L62,52.5 L56,57 L58,49.5 L52,45 L59.5,45 Z" fill="#2c2420"/>
+                  <text x="62" y="69" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7" font-weight="700" fill="#2c2420">25 DÉC</text>
+                </svg>
+              </div>
+
+              <!-- TEXTE EXACT DE LA LETTRE — AUCUN MOT MODIFIÉ -->
+              <div class="letter-content">
+                <h3 class="letter-main-title">La lettre du Père Noël pour Tyra</h3>
+
+                <p class="letter-salutation">Coucou Tyra,</p>
+
+                <p>Bon, je sais que dans ma vidéo j’ai fait le malin avec mon ventre plein de eru et mon virement tiguinling de 15 000 FCFA sur le compte de Maryella. J’avoue, les rennes rigolent encore parce que je n’arrive plus à fermer mon manteau rouge.</p>
+
+                <p>Avant d’aller me poser pour digérer jusqu’au 10 janvier 2027, j’avais envie de t’écrire un vrai mot. Un peu sérieux cette fois. Enfin, presque.</p>
+
+                <p>Quand j’ouvre mon gros cahier au Pôle Nord, je vois une fille bourrée de talent. Le seul souci, c’est que tu as encore du mal à le croire toi-même. Franchement, je comprends. Quand on t’a menacée plus petite en te faisant peur devant tout le monde, ça donne juste envie de se faire toute petite. Et quand des gens pas très malins se sont moqués de tes problèmes de cuir chevelu et de tes cheveux, ça a fini par te mettre de fausses idées dans la tête sur ton physique.</p>
+
+                <p>Écoute bien le vieux Père Noël : ces moqueries ne valaient rien. Tu es vraiment belle, Tyra. Ton visage, ton sourire, ta façon d’être, personne d’autre ne te ressemble, et c’est ça qui te rend unique.</p>
+
+                <p>Regarde aussi tout ce qui t’attend devant. Tu as plein de beaux projets à faire. Ici, les lutins ont déjà commencé à parier sur la grande scénariste que tu vas devenir. Je te préviens : le jour où ton film The Echo of a Forgotten Name sort sur Netflix, j’annule même mes réunions d’hiver pour le regarder avec un gros bol de pop-corn (et sans eru, j’ai retenu la leçon).</p>
+
+                <p>Il y aura sûrement des jours où tu vas encore douter un peu, et c’est normal. Quand ça arrive, reviens lire ce message. Tout le Pôle Nord croit en toi. Les lutins, les rennes, la Mère Noël et moi, on est tous dans ton équipe. Alors garde la tête haute, continue d’écrire tes histoires, et en janvier fais-toi plaisir avec tes 15 000 FCFA pour faroter comme il faut. Tu le mérites largement.</p>
+
+                <p class="letter-closing">Joyeux Noël, ma fille.</p>
+              </div>
+
+              <!-- Bas de lettre : médaillon vintage du Père Noël + signature manuscrite -->
+              <div class="letter-footer">
+                <div class="santa-medallion" aria-hidden="true">
+                  <!-- Illustration SVG style carte postale vintage d'un Père Noël souriant -->
+                  <svg viewBox="0 0 130 135" class="vintage-santa-svg">
+                    <defs>
+                      <radialGradient id="santaBg" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f7ebd2"/>
+                        <stop offset="100%" stop-color="#ebd5ad"/>
+                      </radialGradient>
+                    </defs>
+                    <circle cx="65" cy="70" r="56" fill="url(#santaBg)" stroke="#d4a63f" stroke-width="2"/>
+                    <!-- Branches de houx -->
+                    <path d="M18,98 Q8,86 20,78 Q24,90 32,94 Z" fill="#185235"/>
+                    <path d="M112,98 Q122,86 110,78 Q106,90 98,94 Z" fill="#185235"/>
+                    <circle cx="23" cy="95" r="3.5" fill="#b81d26"/>
+                    <circle cx="107" cy="95" r="3.5" fill="#b81d26"/>
+                    <!-- Épaules manteau rouge -->
+                    <path d="M24,114 C28,90 102,90 106,114 C94,124 36,124 24,114 Z" fill="#a81820"/>
+                    <!-- Fourrure col -->
+                    <path d="M36,96 Q65,108 94,96" fill="none" stroke="#fff9ef" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Bonnet rouge -->
+                    <path d="M36,54 C42,20 84,18 96,46 C100,52 103,56 104,60 C96,55 90,52 88,52 Z" fill="#b81d26"/>
+                    <circle cx="104" cy="60" r="7" fill="#fffaf0"/>
+                    <!-- Visage rosé -->
+                    <ellipse cx="65" cy="64" rx="23" ry="21" fill="#f7c8ae"/>
+                    <!-- Joues roses -->
+                    <circle cx="51" cy="68" r="4.5" fill="#e5847e" opacity="0.55"/>
+                    <circle cx="79" cy="68" r="4.5" fill="#e5847e" opacity="0.55"/>
+                    <!-- Bordure fourrure bonnet -->
+                    <rect x="36" y="46" width="58" height="12" rx="6" fill="#fffaf0"/>
+                    <!-- Yeux (un clin d'œil malicieux comme sur la 1re image !) -->
+                    <path d="M51,61 Q56,57 60,61" fill="none" stroke="#3a231c" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="75" cy="61" r="2.6" fill="#3a231c"/>
+                    <circle cx="76" cy="60" r="0.9" fill="#ffffff"/>
+                    <!-- Sourcils blancs -->
+                    <path d="M48,55 Q55,51 61,55" fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M69,55 Q75,51 82,55" fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Barbe moelleuse -->
+                    <path d="M41,68 C39,92 52,107 65,109 C78,107 91,92 89,68 C82,76 48,76 41,68 Z" fill="#fffaf0"/>
+                    <!-- Moustache -->
+                    <path d="M65,71 C58,69 49,73 46,79 C53,80 61,78 65,75 C69,78 77,80 84,79 C81,73 72,69 65,71 Z" fill="#ffffff" stroke="#e9dcc8" stroke-width="0.8"/>
+                    <!-- Nez rond -->
+                    <circle cx="65" cy="68" r="4.2" fill="#e07b6e"/>
+                    <!-- Sourire -->
+                    <path d="M60,79 Q65,84 70,79" fill="none" stroke="#9e3934" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div class="letter-signature-block">
+                  <p class="signature-script">Ton Père Noël préféré,</p>
+                  <div class="signature-line" aria-hidden="true"></div>
+                  <p class="signature-place">Depuis le Pôle Nord (toujours calé sur son canapé)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="letter-actions">
+            <button type="button" id="close-letter-btn" class="btn-outline-gold">
+              Refermer l’enveloppe
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-ornament" aria-hidden="true">✦ &nbsp; ❄ &nbsp; ✦</p>
+      <p class="footer-title">Joyeux Noël, Tyra</p>
+      <p class="footer-sub">Expédié avec beaucoup d’amour depuis le Pôle Nord — Édition spéciale ERU-2027</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
